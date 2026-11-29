@@ -14,6 +14,7 @@ export async function registerAction(
   formData: FormData,
 ): Promise<AuthState> {
   const name = String(formData.get("name") ?? "").trim();
+  const nim = String(formData.get("nim") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
 
@@ -31,6 +32,7 @@ export async function registerAction(
 
   await db.orm.User.create({
     name,
+    nim: nim || null,
     email,
     password: await bcrypt.hash(password, 10),
   });
@@ -62,6 +64,7 @@ export async function loginAction(
   const sessionPayload: SessionUser = {
     id: user.id,
     name: user.name,
+    nim: user.nim,
     email: user.email,
     role: user.role,
     loginAt: new Date().toISOString(),

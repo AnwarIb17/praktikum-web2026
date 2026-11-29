@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { logoutAction } from "@/actions/auth";
@@ -37,6 +38,9 @@ export default async function DashboardPage() {
             <strong>ID Pengguna (MySQL):</strong> #{userData.id}
           </p>
           <p>
+            <strong>NIM:</strong> {userData.nim || "-"}
+          </p>
+          <p>
             <strong>Nama Lengkap:</strong> {userData.name}
           </p>
           <p>
@@ -51,6 +55,14 @@ export default async function DashboardPage() {
           </p>
         </div>
 
+        <div className="mt-6">
+          <Link
+            href="/dashboard/profile"
+            className="inline-block rounded-lg bg-slate-800 px-5 py-2.5 font-semibold text-white hover:bg-slate-900"
+          >
+            Lihat Halaman Profil
+          </Link>
+        </div>
       </div>
     </main>
   );

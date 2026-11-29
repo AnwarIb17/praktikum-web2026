@@ -37,6 +37,18 @@ export default function RegisterPage() {
             />
           </div>
           <div>
+            <label htmlFor="nim" className="mb-1 block text-sm font-semibold text-slate-700">
+              NIM (Opsional)
+            </label>
+            <input
+              id="nim"
+              name="nim"
+              type="text"
+              placeholder="1212200012"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-800"
+            />
+          </div>
+          <div>
             <label htmlFor="email" className="mb-1 block text-sm font-semibold text-slate-700">
               Alamat Email
             </label>

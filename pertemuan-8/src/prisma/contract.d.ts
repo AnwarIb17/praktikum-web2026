@@ -16,7 +16,7 @@ import type {
 } from '@prisma/orm-mysql/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'12da24ed0f043025de1621e4c79eac0d44423e862b58f19151cd2ead700e72c1'>;
+  StorageHashBase<'e5a2f38f611e6764c757741c0dc81fb4c192cde21a0894b16c9815fc0b0bab09'>;
 export type ExecutionHash =
   ExecutionHashBase<'c55ebe38eec4fa0f8fdef8a3642e6f091c43402333c80a59c6d7ee5a4e13019d'>;
 export type ProfileHash =
@@ -225,6 +225,7 @@ export namespace Models {
     email: FieldOutputTypes['__unbound__']['User']['email'];
     id: FieldOutputTypes['__unbound__']['User']['id'];
     name: FieldOutputTypes['__unbound__']['User']['name'];
+    nim: FieldOutputTypes['__unbound__']['User']['nim'];
     password: FieldOutputTypes['__unbound__']['User']['password'];
     role: FieldOutputTypes['__unbound__']['User']['role'];
     updatedAt: FieldOutputTypes['__unbound__']['User']['updatedAt'];
@@ -285,6 +286,13 @@ type ContractBase = Omit<
                   readonly dataType: 'mysql/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly nim: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: true;
                   readonly typeParams: { readonly length: 191 };
                   readonly many: false;
                 };
@@ -366,6 +374,14 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly length: 191 };
                 };
               };
+              readonly nim: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
               readonly password: {
                 readonly nullable: false;
                 readonly type: {
@@ -400,6 +416,7 @@ type ContractBase = Omit<
                 readonly email: { readonly column: 'email' };
                 readonly id: { readonly column: 'id' };
                 readonly name: { readonly column: 'name' };
+                readonly nim: { readonly column: 'nim' };
                 readonly password: { readonly column: 'password' };
                 readonly role: { readonly column: 'role' };
                 readonly updatedAt: { readonly column: 'updatedAt' };

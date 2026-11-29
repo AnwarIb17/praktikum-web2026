@@ -5,6 +5,7 @@ export const SESSION_COOKIE = "praktikum_session";
 export type SessionUser = {
   id: number;
   name: string;
+  nim: string | null;
   email: string;
   role: string;
   loginAt: string;
